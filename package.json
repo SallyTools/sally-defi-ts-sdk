@@ -1,0 +1,48 @@
+{
+  "name": "sally-defi-ts-sdk",
+  "version": "2.0.2",
+  "description": "Fully on-chain TypeScript SDK for the Sally DeFi CrossHybrid protocol (Base + BSC) — swaps, pricing, liquidity. No API, no subgraph, no backend.",
+  "keywords": [
+    "defi", "ethereum", "base", "bsc", "ethers", "uniswap", "swap",
+    "liquidity", "sally", "onchain", "decentralized", "trustless", "no-api"
+  ],
+  "author": "Sally.tools <support@sally.tools>",
+  "license": "MIT",
+  "homepage": "https://sally.tools",
+  "repository": "https://github.com/SallyTools/sally-defi-ts-sdk",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./aio": {
+      "types": "./dist/aio/index.d.ts",
+      "import": "./dist/aio/index.js"
+    }
+  },
+  "files": ["dist", "src"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json && npm run copy:data",
+    "copy:data": "node -e \"require('fs').mkdirSync('dist/data',{recursive:true});require('fs').copyFileSync('src/data/deployment.json','dist/data/deployment.json')\"",
+    "prepublishOnly": "npm run build",
+    "pretest": "npm run build",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "ethers": "^6.13.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.0",
+    "vitest": "^2.0.0",
+    "@types/node": "^20.0.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

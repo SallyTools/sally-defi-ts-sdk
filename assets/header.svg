@@ -1,0 +1,81 @@
+<svg width="1280" height="360" viewBox="0 0 1280 360" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="sally-defi TypeScript SDK">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1280" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0a1638"/>
+      <stop offset="0.55" stop-color="#0d1f4d"/>
+      <stop offset="1" stop-color="#091230"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffd75e"/>
+      <stop offset="1" stop-color="#ffc820"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2f6bff"/>
+      <stop offset="1" stop-color="#1652f0"/>
+    </linearGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="360" rx="20" fill="url(#bg)"/>
+
+  <!-- glow blobs -->
+  <circle cx="1050" cy="70" r="150" fill="#1652f0" opacity="0.22" filter="url(#soft)"/>
+  <circle cx="1180" cy="300" r="120" fill="#ffc820" opacity="0.16" filter="url(#soft)"/>
+
+  <!-- hop diagram: V2 -> V3 -> V4 in one tx -->
+  <g transform="translate(96,250)" font-family="'JetBrains Mono','SF Mono',Menlo,monospace" font-size="15">
+    <line x1="40"  y1="0" x2="200" y2="0" stroke="url(#gold)" stroke-width="3"/>
+    <line x1="240" y1="0" x2="400" y2="0" stroke="url(#blue)" stroke-width="3"/>
+    <line x1="440" y1="0" x2="600" y2="0" stroke="#3fd0c9" stroke-width="3"/>
+    <circle cx="40"  cy="0" r="9" fill="url(#gold)"/>
+    <circle cx="220" cy="0" r="9" fill="#fff"/>
+    <circle cx="420" cy="0" r="9" fill="#fff"/>
+    <circle cx="620" cy="0" r="9" fill="#3fd0c9"/>
+    <text x="120" y="-14" fill="#ffd75e" text-anchor="middle">V2</text>
+    <text x="320" y="-14" fill="#7aa2ff" text-anchor="middle">V3 · CL</text>
+    <text x="520" y="-14" fill="#7fe9e2" text-anchor="middle">V4 hooks</text>
+    <text x="40"  y="30" fill="#9fb2da" text-anchor="middle">TOKEN</text>
+    <text x="620" y="30" fill="#9fb2da" text-anchor="middle">USDC</text>
+    <text x="690" y="5"  fill="#5e72a8">one tx · three engines</text>
+  </g>
+
+  <!-- coin mark -->
+  <g transform="translate(112,108)">
+    <circle cx="0" cy="0" r="52" fill="url(#gold)"/>
+    <circle cx="0" cy="0" r="52" fill="none" stroke="#0a1638" stroke-width="3" opacity="0.25"/>
+    <text x="0" y="16" fill="#0a1638" font-family="Georgia,'Times New Roman',serif" font-size="52" font-weight="700" text-anchor="middle">S</text>
+  </g>
+
+  <!-- title -->
+  <g font-family="'Inter','Segoe UI',system-ui,sans-serif">
+    <text x="196" y="118" fill="#ffffff" font-size="60" font-weight="800" letter-spacing="-1">sally-defi</text>
+    <text x="200" y="158" fill="#ffc820" font-size="22" font-weight="600" letter-spacing="1">TYPESCRIPT SDK · CROSSHYBRID SWAP &amp; LIQUIDITY</text>
+    <text x="200" y="192" fill="#9fb2da" font-size="18" font-weight="400">One client · Base + BSC · every pool · simulate-before-execute safety</text>
+  </g>
+
+  <!-- chips -->
+  <g font-family="'Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="600">
+    <g transform="translate(900,96)">
+      <rect width="118" height="34" rx="17" fill="#13234f" stroke="#26407e"/>
+      <text x="59" y="22" fill="#cfe0ff" text-anchor="middle">ethers v6</text>
+    </g>
+    <g transform="translate(1028,96)">
+      <rect width="92" height="34" rx="17" fill="#13234f" stroke="#26407e"/>
+      <text x="46" y="22" fill="#cfe0ff" text-anchor="middle">typed</text>
+    </g>
+    <g transform="translate(900,140)">
+      <rect width="148" height="34" rx="17" fill="#1d2a16" stroke="#3c6b2f"/>
+      <text x="74" y="22" fill="#bfe9a8" text-anchor="middle">honeypot-guard</text>
+    </g>
+    <g transform="translate(1058,140)">
+      <rect width="62" height="34" rx="17" fill="#2a2110" stroke="#6b5520"/>
+      <text x="31" y="22" fill="#ffd75e" text-anchor="middle">AI</text>
+    </g>
+    <g transform="translate(900,184)">
+      <rect width="220" height="34" rx="17" fill="#102a2a" stroke="#1f6b63"/>
+      <text x="110" y="22" fill="#7fe9e2" text-anchor="middle">100% on-chain · no API · no graph</text>
+    </g>
+  </g>
+</svg>

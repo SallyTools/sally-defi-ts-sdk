@@ -1,0 +1,42 @@
+name: Publish to npm
+
+# Publishes the package to npm when a GitHub Release is published.
+# Publishes with npm provenance (OIDC) so the build is verifiably from this repo.
+# Add an npm automation token as the repo secret `NPM_TOKEN` (publish rights to
+# the `sally-defi-ts-sdk` package).
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  id-token: write # required for npm provenance
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          registry-url: "https://registry.npmjs.org"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Type-check + test + build
+        run: |
+          npm run typecheck
+          npm test
+          npm run build
+
+      - name: Publish to npm
+        run: npm publish --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
